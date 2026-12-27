@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 400" fill="none" stroke="#071e43" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <g id="unit">
+      <path fill="#889fff" d="M60 90 190 25 397 97 397 158 267 223 60 151Z"/>
+      <path fill="#f9fbff" d="M60 90 190 25 397 97 267 162Z"/>
+      <path fill="currentColor" d="M60 90 267 162V223L60 151Z"/>
+      <g transform="matrix(1 .348 0 1 60 90)">
+        <rect x="17" y="18" width="75" height="24" fill="#071e43" rx="3"/>
+        <path stroke="#6ff2c0" d="M28 30h6m10 0h6m10 0h6"/>
+        <path d="M126 20v21m10-21v21m10-21v21m10-21v21m10-21v21m10-21v21m10-21v21"/>
+      </g>
+      <path d="M290 171v22m12-28v22m12-28v22m12-28v22"/>
+      <path fill="#071e43" d="M359 134l21-10v21l-21 10z"/>
+    </g>
+    <path id="wire" d="M370 138q63 9 62 53v52q0 45-62 34"/>
+  </defs>
+  <path fill="#082877" stroke="none" d="M20 304 161 234 399 312 251 389Z"/>
+  <use href="#unit" y="138" color="#65e0bd"/>
+  <use href="#unit" y="69" color="#f9fbff"/>
+  <use href="#unit" color="#ffcc39"/>
+  <use href="#wire" stroke-width="17"/>
+  <use href="#wire" stroke="#ffcc39" stroke-width="9"/>
+  <path stroke-width="9" d="M196 69 149 76 157 96M197 108 264 77M255 122 299 117 293 97"/>
+  <path stroke="#ffcc39" stroke-width="6" d="M31 44l18 15m10-42 7 26M15 77l23 4"/>
+</svg>
