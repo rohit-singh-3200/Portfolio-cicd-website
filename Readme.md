@@ -1,252 +1,36 @@
-# Portfolio CI/CD Website
+# Rohit Singh · portfolio on GitHub Pages
 
-A responsive personal portfolio website built with **HTML, CSS, and JavaScript**, with an automated **CI/CD pipeline using GitHub Actions** and zero-cost deployment through **GitHub Pages**.
+[View the portfolio](https://rohit-singh-3200.github.io/Portfolio-cicd-website/). This static site presents my AWS and DevOps projects, experience and résumé. GitHub Actions handles deployment without a separate build server.
 
-The purpose of this project is to demonstrate how a simple static website can be connected to a production-style deployment workflow where every change pushed to the `main` branch is automatically deployed.
-
----
-
-## 🚀 Tech Stack
-
-* HTML5
-* CSS3
-* JavaScript
-* Git & GitHub
-* GitHub Actions
-* GitHub Pages
-
----
-
-## 🔄 CI/CD Workflow
-
-The deployment pipeline follows this flow:
-
-```text
-Developer
-    │
-    │ git push
-    ▼
-GitHub Repository
-    │
-    │ triggers workflow
-    ▼
-GitHub Actions
-    │
-    ├── Checkout repository
-    │
-    ├── Configure GitHub Pages
-    │
-    ├── Package website
-    │
-    └── Deploy
-    ▼
-GitHub Pages
-    │
-    ▼
-Live Website
+```mermaid
+flowchart TD
+    A[Push to main] --> C[Checkout]
+    B[Manual workflow run] --> C
+    C --> D[Configure GitHub Pages]
+    D --> E[Upload site artifact]
+    E --> F[Deploy to GitHub Pages]
+    F --> G[Public portfolio]
 ```
 
-Whenever a change is pushed to the `main` branch, GitHub Actions automatically runs the deployment workflow.
+## Preview
 
-No manual file uploads or deployment steps are required.
+Run `python -m http.server 8000 --bind 127.0.0.1` in the repository root and open [the local site](http://127.0.0.1:8000/). There is no package installation step.
 
----
+- [index.html](index.html) contains the page copy, links, metadata and analytics configuration.
+- [style.css](style.css) handles responsive layouts and print styles.
+- [rack.svg](rack.svg) is the header illustration. The résumé PDF lives under `assets/resume/`.
 
-## ⚙️ How CI/CD Is Implemented
+## Publish a copy
 
-The workflow is defined in:
+1. Replace the profile details, PDF, project links and analytics measurement ID. Remove any private files from the publishing directory.
+2. In **Settings → Pages**, select **GitHub Actions** as the source.
+3. Review [deploy.yml](.github/workflows/deploy.yml). The workflow requests repository read access plus Pages and identity token write access. It packages the repository root.
+4. Push to `main` or run **Deploy Portfolio** manually. A newer run cancels an older in-progress deployment in the same concurrency group.
 
-```text
-.github/
-└── workflows/
-    └── deploy.yml
-```
+## Release checks
 
-The workflow is triggered whenever code is pushed to `main`:
+Open the deployed project URL, test navigation at phone and desktop widths, and follow the résumé link. A missing image or PDF often means the filename case or relative path changed. Check the upload and deployment steps separately if the site is stale. The workflow publishes files without running browser tests.
 
-```yaml
-on:
-  push:
-    branches:
-      - main
-```
-
-It then:
-
-1. Checks out the latest repository contents.
-2. Configures GitHub Pages.
-3. Packages the website files as a deployment artifact.
-4. Deploys the artifact to GitHub Pages.
-
-The project is a static website, so there is no compilation or build process required.
-
----
-
-## 🧪 Automated Deployment
-
-After making a change locally:
-
-```bash
-git add .
-git commit -m "Update portfolio"
-git push
-```
-
-GitHub Actions automatically detects the push and starts the deployment workflow.
-
-The deployment can be monitored from:
-
-```text
-GitHub Repository
-→ Actions
-→ Deploy Portfolio
-```
-
-Once the workflow succeeds, the updated website is available through GitHub Pages.
-
----
-
-## 🍴 Fork & Deploy Your Own Version
-
-You can use this repository as a template for your own portfolio.
-
-### 1. Fork the repository
-
-Fork this repository to your own GitHub account.
-
-### 2. Clone your fork
-
-```bash
-git clone https://github.com/YOUR-USERNAME/portfolio-cicd-website.git
-cd portfolio-cicd-website
-```
-
-### 3. Customize the website
-
-Edit the HTML, CSS and JavaScript files:
-
-```text
-index.html
-style.css
-script.js
-```
-
-Add your own assets inside:
-
-```text
-assets/
-├── images/
-└── resume/
-```
-
-### 4. Enable GitHub Pages
-
-In your GitHub repository:
-
-```text
-Settings
-→ Pages
-→ Build and deployment
-→ Source
-→ GitHub Actions
-```
-
-### 5. Push your changes
-
-```bash
-git add .
-git commit -m "Customize portfolio"
-git push
-```
-
-GitHub Actions will automatically deploy your website.
-
-Your portfolio will then be available at:
-
-```text
-https://YOUR-USERNAME.github.io/REPOSITORY-NAME/
-```
-
----
-
-## 📁 Project Structure
-
-```text
-portfolio-cicd-website/
-│
-├── .github/
-│   └── workflows/
-│       └── deploy.yml
-│
-├── assets/
-│   ├── images/
-│   └── resume/
-│
-├── index.html
-├── style.css
-├── script.js
-├── .gitignore
-└── README.md
-```
-
----
-
-## 💡 Why CI/CD?
-
-Without CI/CD, deploying a static website can involve manually uploading or replacing files after every change.
-
-With this setup:
-
-```text
-Code Change
-     ↓
-git push
-     ↓
-GitHub
-     ↓
-GitHub Actions
-     ↓
-Automatic Deployment
-     ↓
-Live Website
-```
-
-This provides a simple introduction to the same core principles used in larger software delivery pipelines:
-
-* Version control
-* Automated workflows
-* Continuous integration
-* Automated deployment
-* Repeatable releases
-
----
-
-## 💰 Cost
-
-This project can be hosted at **zero cost** using:
-
-* GitHub repository
-* GitHub Actions
-* GitHub Pages
-
-The setup is particularly suitable for static websites that do not require a backend or database.
-
----
-
-## 📌 Future Improvements
-
-Possible extensions include:
-
-* Custom domain
-* Automated HTML/CSS validation
-* Link checking in CI
-* Lighthouse performance checks
-* Automated testing
-* Deployment notifications
-* Preview deployments for pull requests
-
----
-
-## 📄 License
+## License
 
 This project is available for learning and personal use. Feel free to fork it, customize it, and use the CI/CD workflow for your own static website.
